@@ -86,7 +86,7 @@ jobs:
           node-version: "20"
 
       - name: Restore / install Noir ${{ matrix.noir_version }}
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         id: cache-noir
         with:
           path: ~/.nargo
@@ -100,7 +100,7 @@ jobs:
           noirup -v ${{ matrix.noir_version }}
 
       - name: Restore / install Barretenberg ${{ matrix.bb_version }}
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         id: cache-bb
         with:
           path: ~/.bb
