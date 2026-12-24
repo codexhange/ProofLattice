@@ -268,7 +268,7 @@ jobs:
         run: pnpm docs:api
 
       - name: Upload API reference artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sdk-api-reference
           path: frontend/packages/sdk/docs/api
@@ -397,7 +397,7 @@ jobs:
       - name: Upload contract client diff
         # Uploads concise diff artifact if client drift check fails (#999).
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: contract-client-diff
           path: client-freshness.diff
@@ -534,7 +534,7 @@ jobs:
 
       - name: Upload circuit release consistency report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: circuit-release-report-${{ github.sha }}
           path: circuits/release-consistency-report.json
@@ -739,7 +739,7 @@ jobs:
         run: pnpm test:coverage
 
       - name: Upload coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-coverage-${{ github.sha }}
           path: frontend/coverage
@@ -1002,7 +1002,7 @@ jobs:
           TEST_POSTGRES_URL: postgres://indexer:indexer@localhost:5432/indexer
 
       - name: Upload indexer coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: indexer-coverage-${{ github.sha }}
           path: services/indexer/coverage
@@ -1072,7 +1072,7 @@ jobs:
 
       - name: Upload pgbench report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: indexer-pgbench-${{ github.sha }}
           path: services/indexer/perf/pgbench-report.json
@@ -1132,7 +1132,7 @@ jobs:
           STELLARCRED_RPC_URL: ${{ vars.STELLARCRED_RPC_URL || 'https://soroban-testnet.stellar.org' }}
 
       - name: Upload SDK coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sdk-coverage-${{ github.sha }}
           path: frontend/packages/sdk/coverage
@@ -1251,7 +1251,7 @@ jobs:
 
       - name: Upload merged coverage summary
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-summary-${{ github.sha }}
           path: coverage-artifacts
