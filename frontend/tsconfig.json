@@ -1,0 +1,49 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"],
+      "@stellarcred/sdk": ["./packages/sdk/src/index.ts"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    // The SDK is a standalone package with its own tsconfig (include: src, test)
+    // and its own vitest devDependency — it is not part of this pnpm workspace,
+    // so its vitest config/tests would fail to resolve here. Exclude them from
+    // the app typecheck; they are typechecked by the SDK's own toolchain.
+    "packages/sdk/test",
+    "packages/sdk/dist",
+    "packages/sdk/vitest.config.ts",
+    "packages/sdk/tsup.config.ts",
+    // The stellarcred CLI is likewise standalone (own tsconfig and vitest
+    // config, typechecked and tested in its own CI steps).
+    "packages/cli",
+    // Node built-in test runner suite (pnpm test:theme), not part of app tsc.
+    "lib/theme.test.ts"
+  ]
+}
