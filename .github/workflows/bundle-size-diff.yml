@@ -74,7 +74,7 @@ jobs:
         run: node scripts/bundle-size-diff.mjs measure --next-dir .next --out ../../head-bundle-stats.json
 
       - name: Upload Next.js Bundle Analyzer HTML reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bundle-analyzer-report-${{ github.sha }}
           path: head/frontend/.next/analyze
